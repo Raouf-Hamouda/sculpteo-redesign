@@ -461,3 +461,28 @@ html[data-mode="inv"] .concept-tag { background: var(--paper); color: var(--ink)
 /* ---------- cut-out pictures (an object on a plain ground): whole, never cropped, with air around, on their own ground colour */
 img[data-cut] { object-fit: contain !important; background: var(--cut) !important; padding: clamp(.75rem, 6%, 2.5rem); box-sizing: border-box; filter: none !important; }
 .st-pic img[data-cut], .pl-pics.n1 img[data-cut], .gl img[data-cut] { padding: 0; }
+/* hero corner labels: readable on any photo, above the cursor lines */
+.hero .corner { z-index: 3; color: var(--paper); background: rgba(5,5,5,.5); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); padding: .6em .9em; border-radius: 999px; white-space: nowrap; line-height: 1; }
+/* cut-outs: the object as large as the frame allows, only a little air */
+img[data-cut] { padding: clamp(.5rem, 3%, 1.25rem); }
+/* ---------- phone menu: every item fits on one screen with the contact line, arrows centred on each word, current page marked without colour shouting */
+.menu .item { font-size: clamp(1.9rem, 8vw, 2.6rem); align-items: center; padding: var(--s-4) 0; }
+.menu .item::after { font-size: var(--h3); line-height: 1; color: var(--fg-muted); transition: transform var(--d-base) var(--ease-out), color var(--d-fast); }
+.menu .item:active::after, .menu .item:hover::after { color: var(--accent); transform: translateX(.2em); }
+.menu .item[aria-current] { color: var(--paper); } .menu .item[aria-current]::before { content: ""; width: .32em; height: .32em; border-radius: 50%; background: var(--accent); flex: none; }
+.menu .foot { padding-bottom: var(--s-6); }
+/* ---------- the home rows on a phone: title and arrow on one line, text under; colour change only where there is a mouse */
+@media (hover: none) { .feature:hover .t { color: inherit; } .feature:hover .go { transform: none; } }
+@media (max-width: 629.98px) {
+  .feature { grid-template-columns: minmax(0, 1fr) auto; row-gap: var(--s-4); }
+  .feature .t { grid-column: 1; grid-row: 1; font-size: var(--h2); } .feature .go { grid-column: 2; grid-row: 1; justify-self: end; align-self: center; }
+  .feature .d { grid-column: 1 / -1; grid-row: 2; padding-top: 0; }
+}
+@media (max-width: 629.98px) { .concept-tag { display: none; } }
+.menu .foot .btn .arrow { color: inherit; opacity: 1; }
+/* page change: soft fade, no loader after the first page */
+@keyframes pagein { from { opacity: 0; } to { opacity: 1; } }
+body { animation: pagein .45s var(--ease-out) both; } html.leaving body { opacity: 0; transition: opacity .26s var(--ease-out); }
+.reticle .xy { display: none; }
+/* hero corner words: readable size */
+.hero .corner { font-size: var(--body-s); letter-spacing: .12em; padding: .7em 1.1em; }

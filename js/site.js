@@ -7,7 +7,9 @@
 
   /* ---- loader */
   const loader = document.querySelector('.loader');
-  if (loader) {
+  let seen = false; try { seen = sessionStorage.getItem('intro') === '1'; sessionStorage.setItem('intro', '1'); } catch (_) {}
+  if (loader && seen) loader.remove();   // the intro plays once, on the first page of the visit
+  if (loader && !seen) {
     const pct = loader.querySelector('[data-pct]'); const t0 = performance.now(), dur = reduce ? 0 : 1700;
     if (A.lenis) A.lenis.stop();
     const tick = now => { const p = dur ? Math.min(1, (now - t0) / dur) : 1; if (pct) pct.textContent = String(Math.round(p * 100)).padStart(3, '0'); if (p < 1) requestAnimationFrame(tick); else finish(); };
@@ -114,7 +116,7 @@
     r.innerHTML = '<i class="h"></i><i class="v"></i><span class="box"></span><span class="xy"></span>'; hero.appendChild(r);
     const [h, v, box, xy] = r.children; let x = 0, y = 0, raf = 0;
     const draw = () => { raf = 0; h.style.transform = `translateY(${y}px)`; v.style.transform = `translateX(${x}px)`; box.style.transform = xy.style.transform = `translate(${x}px, ${y}px)`;
-      xy.textContent = 'X ' + String(Math.round(x)).padStart(4, '0') + ' · Y ' + String(Math.round(y)).padStart(4, '0'); };
+       };
     hero.addEventListener('mousemove', e => { const b = hero.getBoundingClientRect(); x = e.clientX - b.left; y = e.clientY - b.top; r.classList.add('on'); if (!raf) raf = requestAnimationFrame(draw); });
     hero.addEventListener('mouseleave', () => r.classList.remove('on'));
   });
@@ -139,3 +141,10 @@ document.querySelectorAll('[data-slider]').forEach(s => { const q = [...s.queryS
 
 // light / dark switch, remembered
 document.addEventListener('click', e => { if (!e.target.closest('[data-mode-toggle]')) return; const r = document.documentElement, on = r.dataset.mode !== 'inv'; if (on) r.dataset.mode = 'inv'; else delete r.dataset.mode; try { localStorage.setItem('mode', on ? 'inv' : '') } catch (_) {} });
+
+// page change: a short fade out, the next page fades in
+(() => { if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.addEventListener('click', e => { const a = e.target.closest('a[href]'); if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || a.target === '_blank' || a.hasAttribute('download')) return;
+    const u = new URL(a.href, location.href); if (u.origin !== location.origin || (u.pathname === location.pathname && u.hash)) return;
+    e.preventDefault(); document.documentElement.classList.add('leaving'); setTimeout(() => { location.href = u.href; }, 260); });
+  addEventListener('pageshow', () => document.documentElement.classList.remove('leaving')); })();
