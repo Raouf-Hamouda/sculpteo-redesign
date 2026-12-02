@@ -1,0 +1,12 @@
+tools/
+data/
+__pycache__/
+gen.py
+serve.py
+outils_encode.sh
+*.command
+architecture.html
+architecture_v2.html
+mock_home.html
+README.md
+.DS_Store
