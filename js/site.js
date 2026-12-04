@@ -148,3 +148,7 @@ document.addEventListener('click', e => { if (!e.target.closest('[data-mode-togg
     const u = new URL(a.href, location.href); if (u.origin !== location.origin || (u.pathname === location.pathname && u.hash)) return;
     e.preventDefault(); document.documentElement.classList.add('leaving'); setTimeout(() => { location.href = u.href; }, 260); });
   addEventListener('pageshow', () => document.documentElement.classList.remove('leaving')); })();
+
+/* hero carousel: next photo every 5 s */
+(function(){const c=document.querySelector('[data-carousel]');if(!c)return;const im=[...c.querySelectorAll('img')],dots=[...document.querySelectorAll('.carousel-dots i')];let i=0;
+setInterval(()=>{im[i].classList.remove('on');dots[i]&&dots[i].classList.remove('on');i=(i+1)%im.length;im[i].loading='eager';im[i].classList.add('on');dots[i]&&dots[i].classList.add('on')},5000)})();

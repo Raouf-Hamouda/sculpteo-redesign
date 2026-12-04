@@ -486,3 +486,13 @@ body { animation: pagein .45s var(--ease-out) both; } html.leaving body { opacit
 .reticle .xy { display: none; }
 /* hero corner words: readable size */
 .hero .corner { font-size: var(--body-s); letter-spacing: .12em; padding: .7em 1.1em; }
+
+/* 4 Dec: hero = carousel of Sculpteo's own photos, cross-fade + slow push-in */
+.hero .bg.carousel img { position: absolute; inset: 0; opacity: 0; transform: scale(1.06); transition: opacity 1.4s ease, transform 7s linear; }
+.hero .bg.carousel img.on { opacity: .92; transform: scale(1); }
+.carousel-dots { position: absolute; z-index: 3; right: var(--content-x); top: calc(var(--nav-h) + var(--s-6)); display: flex; gap: .5em; }
+.carousel-dots i { display: block; width: 2.2em; height: 2px; background: rgba(255,255,255,.3); }
+.carousel-dots i.on { background: var(--paper); }
+/* corner words: one line, plain mono like the rest of the site, no pill */
+.hero .corner.tl { display: flex; gap: 2.4em; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; padding: 0; border-radius: 0; color: var(--paper); opacity: .85; }
+@media (prefers-reduced-motion: reduce) { .hero .bg.carousel img { transition: opacity .6s; transform: none !important; } }

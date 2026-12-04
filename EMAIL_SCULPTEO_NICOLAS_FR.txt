@@ -1,0 +1,20 @@
+À : nicolas.mathian@sculpteo.com
+
+Objet : Une proposition de nouveau site pour Sculpteo
+
+Bonjour Monsieur Mathian,
+
+Je m'appelle Raouf Hamouda, je suis web designer à Paris et passionné d'impression 3D.
+
+En cherchant des projets imprimés en 3D, je suis tombé sur Sculpteo, et j'ai passé du temps sur vos histoires clients : les pièces de haute couture de Jean Paul Gaultier, les robots de Niryo, les drones de Dronavia. J'aime votre idée de rendre la production accessible.
+
+En lisant votre site, je me suis demandé à quoi il pourrait ressembler s'il montrait les pièces avant le texte. J'en ai fait une première version, avec vos propres textes et vos propres images :
+
+https://raouf-hamouda.github.io/sculpteo-redesign/
+
+C'est un premier jet, fait de mon côté, sans commande. Tout votre contenu y est repris : services, matériaux, secteurs, histoires clients et guides. Avec l'arrivée de Sculpteo dans le groupe 3D Prod, c'est peut-être le bon moment pour en parler.
+
+Si l'idée vous intéresse, je serais ravi d'en discuter quand vous aurez un moment.
+
+Bien à vous,
+Raouf Hamouda
